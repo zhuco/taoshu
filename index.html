@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>快递费重算结算单</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <h1>快递费重算结算单</h1>
+        <p>上传订单文档，按预估重量 × 1.1 与包装/分拨规则自动生成费用明细与汇总。</p>
+      </section>
+
+      <section class="panel">
+        <h2>结算设置</h2>
+        <div class="controls-grid">
+          <label class="field">
+            <span>快递公司</span>
+            <select id="carrierSelect">
+              <option value="jitu">极兔快递</option>
+              <option value="zhongtong">中通快递（预留）</option>
+            </select>
+          </label>
+
+          <label class="field file-field">
+            <span>导入当前快递价格表（可选，xlsx）</span>
+            <input id="priceFileInput" type="file" accept=".xlsx,.xls" />
+          </label>
+
+          <button id="importPriceBtn" type="button" class="btn secondary">
+            导入价格表
+          </button>
+        </div>
+        <div id="priceStatus" class="status">极兔价格表已内置；中通待导入。</div>
+      </section>
+
+      <section class="panel">
+        <h2>上传订单</h2>
+        <div class="controls-grid">
+          <label class="field file-field">
+            <span>订单文件（CSV 或 Excel）</span>
+            <input id="orderFileInput" type="file" accept=".csv,.xlsx,.xls" />
+          </label>
+          <button id="generateBtn" type="button" class="btn primary">生成结算单</button>
+          <button id="exportBtn" type="button" class="btn secondary" disabled>
+            导出结算明细 CSV
+          </button>
+        </div>
+        <div id="runStatus" class="status">等待上传订单文件。</div>
+      </section>
+
+      <section class="panel">
+        <h2>汇总</h2>
+        <div id="summaryArea" class="summary-grid empty">
+          <div class="summary-card">暂无数据</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>结算明细</h2>
+        <div class="table-wrap">
+          <table id="detailTable">
+            <thead>
+              <tr>
+                <th>订单编号</th>
+                <th>省市县</th>
+                <th>预估重量(kg)</th>
+                <th>重算重量(kg)</th>
+                <th>包装</th>
+                <th>快递费</th>
+                <th>物料成本</th>
+                <th>打包人工</th>
+                <th>仓储费</th>
+                <th>分拨费</th>
+                <th>油价上调</th>
+                <th>合计</th>
+              </tr>
+            </thead>
+            <tbody id="detailTbody">
+              <tr class="empty-row">
+                <td colspan="12">暂无结算记录</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./vendor/xlsx.full.min.js"></script>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
